@@ -1,0 +1,71 @@
+---
+
+---
+
+<section
+    class="relative h-[80vh] min-h-[600px] flex items-center justify-center overflow-hidden"
+>
+    <!-- Dynamic blurred background or Image -->
+    <div class="absolute inset-0 z-0">
+        <img
+            src="/hero-bg.webp"
+            alt="Paisaje de los Andes peruanos"
+            class="w-full h-full object-cover object-center"
+        />
+        <!-- Gradient overlay to ensure text readability -->
+        <div
+            class="absolute inset-0 bg-gradient-to-t from-andes-green/90 via-andes-green/60 to-transparent"
+        >
+        </div>
+    </div>
+
+    <div
+        class="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center"
+    >
+        <span
+            class="text-andes-gold font-medium tracking-widest uppercase text-sm mb-4 animate-[fadeIn_1s_ease-out]"
+            >Bienvenido a</span
+        >
+        <h1
+            class="text-5xl md:text-6xl lg:text-7xl font-playfair font-bold text-white mb-6 drop-shadow-lg leading-tight animate-[fadeIn_1.2s_ease-out]"
+        >
+            Productos auténticos del <br /> corazón de los Andes
+        </h1>
+        <p
+            class="text-lg md:text-xl text-white/90 mb-10 max-w-2xl font-light animate-[fadeIn_1.4s_ease-out]"
+        >
+            Descubre la riqueza de nuestra tierra y el arte de nuestras manos en
+            cada producto.
+        </p>
+
+        <a
+            href="#productos"
+            class="group relative inline-flex items-center justify-center px-8 py-4 text-base font-medium text-white transition-all duration-200 bg-andes-terracotta border border-transparent rounded-full shadow-sm hover:bg-andes-green hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-andes-terracotta animate-[fadeIn_1.6s_ease-out]"
+        >
+            Ver Productos
+            <svg
+                class="w-5 h-5 ml-2 -mr-1 transition-transform group-hover:translate-x-1"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+                ><path
+                    fill-rule="evenodd"
+                    d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                    clip-rule="evenodd"></path></svg
+            >
+        </a>
+    </div>
+</section>
+
+<style>
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>

@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-andes-green: #1B4332;
+  --color-andes-terracotta: #9C6644;
+  --color-andes-beige: #F5F0E6;
+  --color-andes-gold: #C6A75E;
+  
+  --font-inter: 'Inter', sans-serif;
+  --font-playfair: 'Playfair Display', serif;
+}
+
+body {
+    background-color: var(--color-andes-beige);
+    color: #333333;
+    font-family: var(--font-inter);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-playfair);
+}

@@ -1,11 +1,160 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/Hero.astro";
+import ProductCard from "../components/ProductCard.astro";
+import Footer from "../components/Footer.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const products = [
+	{
+		name: "Chullo Andino",
+		price: "S/ 45",
+		description:
+			"Auténtico chullo tejido a mano por artesanos locales, utilizando pura lana de oveja. Perfecto para el clima frío, combinando diseño tradicional con la calidez del hogar andino.",
+		image: "/products/chullo.webp",
+	},
+	{
+		name: "Poncho Artesanal",
+		price: "S/ 120",
+		description:
+			"Elegante poncho tejido a telar con motivos geométricos andinos. Elaborado con hilo de alta calidad, ofrece abrigo y estilo inigualable, siendo una pieza única en tu armario.",
+		image: "/products/poncho.webp",
+	},
+	{
+		name: "Pullo Tradicional",
+		price: "S/ 95",
+		description:
+			"Manta tradicional 'pullo', colorida y resistente. Usada comúnmente en los Andes para abrigo o decoración, sus colores vibrantes cuentan historias de nuestro rico legado cultural.",
+		image: "/products/pullo.webp",
+	},
+	{
+		name: "Papa Nativa Orgánica",
+		price: "S/ 8",
+		description:
+			"Bolsa de 1kg de papas nativas multiformes y coloridas, cultivadas sin agroquímicos sobre los 3000 m.s.n.m. Ideales para hornear, freír o disfrutar en un sancochado tradicional.",
+		image: "/products/papa.webp",
+	},
+	{
+		name: "Quinua Premium",
+		price: "S/ 12",
+		description:
+			"1kg de quinua perlada de la más alta calidad, seleccionada artesanalmente. El 'Grano de Oro' de los Andes es altamente nutritivo, versátil para ensaladas, guisos o postres.",
+		image: "/products/quinua.webp",
+	},
+	{
+		name: "Miel de Campo Natural",
+		price: "S/ 25",
+		description:
+			"Pote de miel pura, extraída de flores silvestres del campo y valle andino. Su textura suave y cristalinidad garantizan un producto cien por ciento natural, ideal para endulzar tu día.",
+		image: "/products/miel.webp",
+	},
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Raíces Andinas | Auténticos productos de los Andes">
+	<Navbar />
+
+	<main>
+		<Hero />
+
+		<section
+			id="productos"
+			class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+		>
+			<div class="text-center mb-16">
+				<h2
+					class="text-4xl md:text-5xl font-playfair font-bold text-gray-900 mb-4 tracking-tight"
+				>
+					Nuestra Selección Premium
+				</h2>
+				<p
+					class="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed"
+				>
+					Cada producto es el resultado del trabajo y la dedicación de
+					nuestras comunidades. Llevamos lo mejor de nuestra tierra
+					directo a tu hogar.
+				</p>
+				<div class="mt-6 w-24 h-1 bg-andes-gold mx-auto rounded-full">
+				</div>
+			</div>
+
+			<div
+				class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12"
+			>
+				{
+					products.map((product, index) => (
+						<div
+							class={`opacity-0 animate-[fadeIn_1s_ease-out_forwards]`}
+							style={`animation-delay: ${index * 150}ms;`}
+						>
+							<ProductCard
+								name={product.name}
+								price={product.price}
+								description={product.description}
+								image={product.image}
+							/>
+						</div>
+					))
+				}
+			</div>
+		</section>
+
+		<!-- Partial Nosotros Section for preview completeness -->
+		<section
+			id="nosotros"
+			class="py-24 bg-andes-green text-andes-beige overflow-hidden"
+		>
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+				<div class="grid md:grid-cols-2 gap-12 items-center">
+					<div>
+						<h2
+							class="text-4xl md:text-5xl font-playfair font-bold mb-6"
+						>
+							Nuestra Historia
+						</h2>
+						<p
+							class="text-lg text-andes-beige/80 mb-6 leading-relaxed"
+						>
+							"Raíces Andinas" nace del deseo de preservar y
+							compartir la riqueza cultural y agrícola del Perú.
+							Trabajamos de la mano con agricultores y artesanos
+							para asegurar un comercio justo que empodere a las
+							comunidades.
+						</p>
+						<p
+							class="text-lg text-andes-beige/80 mb-8 leading-relaxed"
+						>
+							Al elegir nuestros productos, no solo adquieres
+							calidad excepcional, sino que formas parte de una
+							cadena de sostenibilidad que protege nuestras
+							tradiciones para las futuras generaciones.
+						</p>
+						<a
+							href="#contacto"
+							class="inline-block border-2 border-andes-gold text-andes-gold hover:bg-andes-gold hover:text-andes-green transition-colors px-6 py-3 rounded-full font-medium"
+							>Contáctanos</a
+						>
+					</div>
+					<div
+						class="relative h-[400px] rounded-2xl overflow-hidden shadow-2xl border-4 border-andes-gold/30"
+					>
+						<!-- Using hero image as a placeholder for story section -->
+						<img
+							src="/hero-bg.webp"
+							alt="Trabajo en el campo"
+							class="w-full h-full object-cover"
+						/>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
 </Layout>
+
+<style>
+	html {
+		scroll-behavior: smooth;
+	}
+</style>
